@@ -1,1 +1,96 @@
-print('hi i am Uttam nayek')
+import json
+
+
+print("\t\t========== SALES & INVENTORY SYSTEM ==========")
+print("""PRODUCTS
+1. Display products
+2. Add product
+3. Update product
+4. Delete product
+5. Search product
+6. Filter by category
+7. Low-stock report
+
+SALES
+8. Record a sale
+9. Sales history
+10. Find sales by product
+11. Cancel a sale
+
+ANALYTICS
+12. Total revenue
+13. Best-selling product
+14. Revenue by category
+15. Top 3 products by revenue
+16. Inventory valuation
+17. Sales summary
+
+0. Exit
+""")
+
+choice = int(input("Enter choice: "))
+match(choice):
+    
+    case(0):
+        print("You Enter 0 to Quit. Thank You !")
+
+    case(1):
+        print("You Enter 1 to Display products")
+    
+    case(2):
+        
+        print("You Enter 2 to Add product")
+        products = []
+        product = {}
+        product_id = input("Enter Product id: ")
+        product_name = input("Enter Product name: ")
+        product_category = input("Enter Product category: ")
+        product_price = input("Enter Product price: ")
+        product_stock = input("Enter Product stock: ")
+        
+        product['product_id'] = product_id
+        product['product_name'] = product_name
+        product['product_category'] = product_category
+        product['product_price'] = product_price
+        product['product_stock'] = product_stock
+        print(product)
+        products.append(product)
+        
+        with open("data/products.json","w") as file:
+            json.dump(products, file, indent=4)
+
+    case(1):
+        print("You Enter 1")
+    
+    case(1):
+        print("You Enter 1")
+
+    case(1):
+        print("You Enter 1")
+    
+    case(1):
+        print("You Enter 1")
+
+    case(1):
+        print("You Enter 1")
+    
+    case(1):
+        print("You Enter 1")
+
+    case(1):
+        print("You Enter 1")
+    
+    case(1):
+        print("You Enter 1")
+
+    case(1):
+        print("You Enter 1")
+    
+    case(1):
+        print("You Enter 1")
+
+    case(1):
+        print("You Enter 1")
+        
+    case _:
+        print('You Enter invalid Entry')
