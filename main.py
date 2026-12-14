@@ -36,6 +36,20 @@ match(choice):
 
     case(1):
         print("You Enter 1 to Display products")
+        try:
+            with open("data/products.json","r") as file:
+                products = json.load(file)
+                for i,product in enumerate(products):
+                    print(f"\t------------{i+1} item details----------")
+                    for k,v in product.items():
+                        print(f"{i} - {k}: {v}")
+                    print("\t==========================")
+        except Exception:
+            print("an internal configuration Error! check is the file exist or empty.")
+        
+        finally:
+            print("Complete the Task.")
+
     
     case(2):
         
@@ -54,16 +68,38 @@ match(choice):
         product['product_price'] = product_price
         product['product_stock'] = product_stock
         print(product)
+        try:
+            with open("data/products.json","r") as read_file:
+                products = json.load(read_file)   
+        except Exception:
+            products = []
         products.append(product)
         
-        with open("data/products.json","w") as file:
-            json.dump(products, file, indent=4)
+        try:
+            with open("data/products.json","w") as write_file:
+                json.dump(products, write_file, indent=4)
+        except Exception:
+            print("An internal Error occure.")
 
-    case(1):
+    case(3):
         print("You Enter 1")
     
-    case(1):
-        print("You Enter 1")
+    case(4):
+        print("You Enter 4 to Delete product")
+        id = input("Enter the id of the product to delete: ")
+        try:
+            with open("data/products.json","r") as read_file:
+                products = json.load(read_file)   
+        except Exception:
+            products = []
+        new_products = []
+        if products: new_products = list(filter(lambda product: product.get('product_id') != id, products))
+        print('new_products: ', new_products)
+        try:
+            with open("data/products.json","w") as write_file:
+                json.dump(new_products, write_file, indent=4)
+        except Exception:
+            print("An internal Error occure.")
 
     case(1):
         print("You Enter 1")
