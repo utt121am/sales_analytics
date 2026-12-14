@@ -36,6 +36,7 @@ match(choice):
 
     case(1):
         print("You Enter 1 to Display products")
+<<<<<<< HEAD
         try:
             with open("data/products.json","r") as file:
                 products = json.load(file)
@@ -50,6 +51,8 @@ match(choice):
         finally:
             print("Complete the Task.")
 
+=======
+>>>>>>> ec86999b46c27c02eeb79e7ba5b583530bfe2330
     
     case(2):
         
@@ -68,6 +71,7 @@ match(choice):
         product['product_price'] = product_price
         product['product_stock'] = product_stock
         print(product)
+<<<<<<< HEAD
         try:
             with open("data/products.json","r") as read_file:
                 products = json.load(read_file)   
@@ -100,6 +104,18 @@ match(choice):
                 json.dump(new_products, write_file, indent=4)
         except Exception:
             print("An internal Error occure.")
+=======
+        products.append(product)
+        
+        with open("data/products.json","w") as file:
+            json.dump(products, file, indent=4)
+
+    case(1):
+        print("You Enter 1")
+    
+    case(1):
+        print("You Enter 1")
+>>>>>>> ec86999b46c27c02eeb79e7ba5b583530bfe2330
 
     case(1):
         print("You Enter 1")
